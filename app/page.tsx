@@ -4,6 +4,7 @@
 import React from "react";
 import Head from "next/head";
 import Link from "next/link";
+import { Inter, Poppins } from "next/font/google";
 
 export default function Home() {
   return (
@@ -12,90 +13,68 @@ export default function Home() {
         <title>WebShop — Next.js</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
       </Head>
+{/* NAVBAR */}
+<header className="site-nav" role="navigation" aria-label="Main">
+  <div className="nav-inner">
+    {/* Left: logo */}
+    <Link href="/" aria-label="WebShop — Home" className="nav-brand">
+      <img src="/shop.png" alt="WebShop" className="nav-logo" />
+    </Link>
 
-      <main className="page">
-        {/* HERO */}
-        <section id="hero" className="hero-wrap" aria-label="Hero">
-          <div className="hero">
-            <div className="hero-topbar" aria-hidden="false">
-              <Link href="/" aria-label="WebShop — Home" className="get-btn">
-                <img src="/shop.png" alt="WebShop" className="shop-img" />
+    {/* Middle: links */}
+    <nav className="nav-links" aria-label="Primary">
+      <a href="#features" className="nav-link">Features</a>
+      <a href="#how" className="nav-link">How it Works</a>
+      <a href="#pricing" className="nav-link">Pricing</a>
+      <a href="#faq" className="nav-link">FAQ</a>
+    </nav>
+
+    {/* Right: CTA */}
+    <a href="#pricing" className="nav-cta" aria-label="Get WebShop Today">
+      Get It Now
+    </a>
+  </div>
+</header>
+
+<main className="page">
+  {/* HERO */}
+  <section id="hero" className="hero-wrap" aria-label="Hero">
+        <div className="hero">
+          {/* Left side: text + CTA */}
+          <div className="hero-left">
+            <h1 className="hero-title">
+              Launch a <span className="highlight">Fully Functional,</span><br />
+              SEO Ready, Mobile<br />
+              Optimized Online Store —<br />
+              Live in Just <span className="highlight">48 Hours.</span>
+            </h1>
+
+            <p className="muted-note">
+              Simple Pricing &nbsp; One Payment &nbsp; No Hidden Costs. Ever.
+            </p>
+
+            {/* ✅ New CTA Button */}
+            <a href="#pricing" className="hero-cta" aria-label="Get WebShop Today">
+              Get WebShop Today
+            </a>
+          </div>
+
+          {/* Right side: image */}
+          <div className="hero-right" aria-hidden>
+            <div className="hero-art">
+              <span className="hero-circle" aria-hidden="true" />
+              <Link href="#features" aria-label="See features" className="firstimage-link">
+                <img
+                  src="/firstimage.png"
+                  alt="Webshop preview — click to view features"
+                  className="firstimage"
+                />
               </Link>
-
-              <a href="#pricing" className="get-btn" aria-label="Get it now">
-                Get It Now
-              </a>
-            </div>
-
-            <div className="hero-left">
-              <h1 className="hero-title">
-                Launch a <span className="highlight">Fully Functional,</span>
-                <br />
-                SEO Ready, Mobile
-                <br />
-                Optimized Online Store —
-                <br />
-                Live in Just <span className="highlight">48 Hours.</span>
-              </h1>
-
-              <p className="muted-note">
-                Simple Pricing &nbsp; One Payment &nbsp; No Hidden Costs. Ever.
-              </p>
-            </div>
-
-            <div className="hero-right" aria-hidden>
-              <div className="hero-art">
-                <span className="hero-circle" aria-hidden="true" />
-                <Link href="#features" aria-label="See features" className="firstimage-link">
-                  <img
-                    src="/firstimage.png"
-                    alt="Webshop preview — click to view features"
-                    className="firstimage"
-                  />
-                </Link>
-              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* FEATURES */}
-        <section id="features" className="features-section" aria-label="Features">
-          <h2 className="features-heading">Powerful Benefits You’ll Enjoy</h2>
-
-          <div className="features-row" role="region" aria-label="Feature cards (horizontal scroll)">
-            <Link href="#features" className="feature-card" aria-label="All-in-One Solution">
-              <div className="feature-card-inner">
-                <div className="feature-media">
-                  <img src="/keyboard.png" alt="All-in-One Solution" />
-                </div>
-                <h3 className="feature-title">All-in-One Solution</h3>
-                <p className="feature-desc">
-                  Ready-to-use e-commerce with cart, checkout, payments, inventory, and more.
-                </p>
-              </div>
-            </Link>
-
-            <Link href="#pricing" className="feature-card" aria-label="One-Time Payment">
-              <div className="feature-card-inner">
-                <div className="feature-media">
-                  <img src="/phone.png" alt="One-Time Payment" />
-                </div>
-                <h3 className="feature-title">One-Time Payment</h3>
-                <p className="feature-desc">Pay ₹1,000 once, no recurring fees. Fast setup and transparent pricing.</p>
-              </div>
-            </Link>
-
-            <Link href="#features" className="feature-card" aria-label="Full Ownership">
-              <div className="feature-card-inner">
-                <div className="feature-media">
-                  <img src="/girl.png" alt="Full Ownership" />
-                </div>
-                <h3 className="feature-title">Full Ownership</h3>
-                <p className="feature-desc">Get complete setup or source code — your choice for full control.</p>
-              </div>
-            </Link>
-          </div>
-        </section>
 
         {/* TOOLS */}
         <section id="tools" className="tools-section" aria-label="Tools">
@@ -139,34 +118,28 @@ export default function Home() {
             </Link>
           </div>
         </section>
+{/* PROMO */}
+<section id="shipping" className="promo-sr" aria-label="Shipping integration">
+  <div className="promo-sr-card">
+    {/* Top row: title + logo (left), box (right) */}
+    <div className="promo-sr-top">
+      <div className="promo-sr-left">
+        <span className="promo-sr-title">WebShop With</span>
+        <img src="/Shiprocket.png" alt="Shiprocket" className="promo-sr-logo hoverlift" />
+      </div>
 
-        {/* PROMO */}
-        <section id="shipping" className="promo-section" aria-label="Shipping integration">
-          <div className="promo-card">
-            <div className="promo-left">
-              <div className="promo-top">
-                <div className="promo-title">WebShop With</div>
-                <div className="shiprocket-wrap">
-                  <button type="button" className="img-button shiprocket-button" aria-label="Shiprocket logo">
-                    <img src="/Shiprocket.png" alt="Shiprocket" className="shiprocket-logo-img" />
-                  </button>
-                </div>
-              </div>
-              <p className="promo-desc">
-                Integrate with multiple delivery channels and deliver products across the globe — fast, reliable, and
-                cost-effective.
-              </p>
-            </div>
+      <img src="/box.png" alt="Shipping box" className="promo-sr-box hoverlift" />
+    </div>
 
-            <div className="promo-right" aria-hidden>
-              <div className="promo-illustration" />
-            </div>
+    {/* Copy below the images */}
+    <p className="promo-sr-copy">
+      Integrate with multiple delivery channels and deliver products to customers across the globe —
+      ensuring fast, reliable, and cost-effective shipping that scales with your business.
+    </p>
+  </div>
+</section>
 
-            <button type="button" className="img-button box-link" aria-label="Package illustration">
-              <img src="/box.png" alt="Box" className="box-img" />
-            </button>
-          </div>
-        </section>
+
 
         {/* PRODUCT DETAILS */}
         <section id="product-details" className="screen-section" aria-label="Product Details & Comparison">
@@ -300,10 +273,10 @@ export default function Home() {
 
             <div className="how-steps" role="region" aria-label="Steps">
               {[
-                { img: "/lock.png", t: "Pay & Get Your Store", d: "Choose a plan, pay, and receive your ready-made store.", href: "#pricing" },
-                { img: "/person.png", t: "Personalize Your Shop", d: "Add your brand, banners and products in minutes.", href: "#features" },
-                { img: "/square.png", t: "Connect Payments & Shipping", d: "Activate gateways and integrate delivery partners.", href: "#shipping" },
-                { img: "/percentage.png", t: "Start Selling Immediately", d: "Go live and manage everything from the dashboard.", href: "#checkout" },
+                { img: "/lock.png", t: "Pay & Get Your Store", d: "Choose a Web shop plan, make the payment, and instantly receive your ready-made online store.", href: "#pricing" },
+                { img: "/person.png", t: "Personalize Your Shop", d: "Add your brand name, logo, banners, and products with just a few clicks.", href: "#features" },
+                { img: "/square.png", t: "Connect Payments & Shipping", d: "Activate secure payment gateways and integrate delivery partners like Shiprocket to ship worldwide.", href: "#shipping" },
+                { img: "/percentage.png", t: "Start Selling Immediately", d: "Go live in minutes with your professional store and manage everything from the simple admin dashboard.", href: "#checkout" },
               ].map((s, i) => (
                 <Link key={i} href={s.href} className="how-step" aria-label={s.t}>
                   <div className="how-step-icon">
@@ -347,7 +320,7 @@ export default function Home() {
                 </div>
                 <div className="m-feature">
                   <h4 className="m-feature-title">Smart Notifications</h4>
-                  <p className="m-feature-desc">Never miss an order or update.</p>
+                  <p className="m-feature-desc">Never miss an order or customer update.</p>
                 </div>
               </div>
 
@@ -457,24 +430,24 @@ export default function Home() {
           <ul className="faq-list" role="list">
             {[
               {
-                q: "How do I measure my windows for custom blinds?",
-                a: "We provide a step-by-step guide with illustrations. You can also book a free measurement service.",
+                q: "How do I measure my windows for custom Blinds?",
+                a: "We provide a step-by-step guide with illustrations. You can also Book a free measurement Service.",
               },
               {
                 q: "Can I see fabric samples before ordering?",
-                a: "Yes! You can request free swatches to feel the material and check colors in your home lighting.",
+                a: "Yes! You can request free swatches to feel the material and check colors in Your Home lighting.",
               },
               {
-                q: "How long will my custom blinds take to deliver?",
-                a: "Production usually takes 7–10 business days, plus standard delivery time.",
+                q: "How Long will My custom blinds take to Deliver?",
+                a: "Production usually takes 7–10 business days, plus Standard Delivery Time.",
               },
               {
-                q: "Do you offer installation services?",
-                a: "Yes, we provide professional installation or DIY guides if you'd like to install them yourself.",
+                q: "Do You offer installation Services?",
+                a: "Yes, we provide professional installation or DIY guides if you'd like to install them Yourself.",
               },
               {
-                q: "What if my blinds don’t fit correctly?",
-                a: "We offer a Fit Guarantee. If your blinds don’t fit as measured, we’ll remake them for free.",
+                q: "What if my Blinds Don’t fit correctly?",
+                a: "We offer a Fit Guarantee. If your Blinds don’t fit as measured, we’ll remake Them for Free.",
               },
             ].map((item, i) => (
               <li key={i} className="faq-item" tabIndex={0} aria-label={`${item.q} — ${item.a}`}>
@@ -600,6 +573,163 @@ export default function Home() {
           --w-med: 500;
           --w-reg: 400;
         }
+          .site-nav { width:100%; background:#fff; border-bottom:1px solid #e5e7eb; position:sticky; top:0; z-index:50; }
+.nav-inner { max-width:1150px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 20px; }
+.nav-logo { height:40px; width:auto; }
+.nav-links { display:flex; gap:22px; }
+.nav-link { font-family:Poppins, sans-serif; font-size:15px; font-weight:500; color:#111827; text-decoration:none; }
+.nav-link:hover { color:#f97316; }
+
+/* CTA in navbar */
+.nav-cta {
+  background:#f97316; color:#fff; font-weight:700; font-size:14px;
+  padding:10px 16px; border-radius:8px; text-decoration:none;
+  transition:transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.nav-cta:hover { background:#ea580c; transform:translateY(-2px); box-shadow:0 10px 20px rgba(0,0,0,.12); }
+
+/* (Optional) fully remove old hero topbar if its CSS exists */
+.hero-topbar { display:none !important; }
+
+          /* Yellow button in hero topbar */
+.get-btn {
+  background: #fbbf24;      /* bright yellow */
+  color: #000;              /* black text for contrast */
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.get-btn:hover {
+  background: #fcd34d;      /* lighter yellow on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+/* ===== HERO CTA button ===== */
+.hero-cta {
+  display: inline-block;
+  margin-top: 14px;
+  background: #fbbf24;
+  color: #111827;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+
+  width: auto !important;
+  max-width: fit-content;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+  /* Navbar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #0f4f36;   /* dark green background (from your screenshot) */
+  border-radius: 0;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+/* 🔥 Navbar links styled like screenshot */
+.nav-link {
+  color: #ffffff;             /* white text by default */
+  font-size: 15px;            /* same size as screenshot */
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.nav-link:hover {
+  color: #f59e0b;             /* orange on hover */
+  transform: translateY(-1px);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #f59e0b; /* orange focus outline */
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Hero title */
+.hero-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 42px); /* responsive, matches screenshot */
+  line-height: 1.2;
+  margin: 0;
+  color: #ffffff; /* default text is white */
+}
+
+/* Orange highlights */
+.highlight {
+  color: #f59e0b;   /* orange */
+  font-weight: 700; /* bold like in screenshot */
+}
+
+
+/* 🔥 Hover effect */
+.hero-cta:hover {
+  background: #fcd34d;             /* lighter yellow */
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* 🔥 Active (when clicked) */
+.hero-cta:active {
+  background: #f59e0b;             /* darker orange */
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* 🔥 Keyboard focus */
+.hero-cta:focus-visible {
+  outline: 2px solid rgba(42,163,255,0.55);
+  outline-offset: 3px;
+}
+
+
+.get-btn:active {
+  background: #f59e0b;      /* slightly darker when clicked */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.get-btn:focus-visible {
+  outline: 3px solid rgba(42, 163, 255, 0.6);
+  outline-offset: 4px;
+}
+
 
         .page {
           min-height: 100vh;
@@ -747,6 +877,25 @@ export default function Home() {
             top: 52%;
           }
         }
+          html, body {
+  margin: 0;
+  padding: 0;
+}
+/* Remove default spacing */
+.site-nav {
+  margin-bottom: 0 !important;
+}
+
+.page {
+  padding-top: 0 !important;
+}
+
+/* Hero should start immediately below navbar */
+.hero-wrap {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
         .hero .firstimage-link:hover .firstimage,
         .hero .firstimage:hover {
           transform: translateY(-6px) scale(1.04) rotate(-0.5deg);
@@ -803,6 +952,142 @@ export default function Home() {
           box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
           transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, filter 0.18s ease;
         }
+          /* HOW IT WORKS card */
+.how-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: #fff;
+  border: 2px solid #3ba3ff;     /* blue outline like screenshot */
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* Badge */
+.how-badge {
+  display: inline-block;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #111827;
+  background: #f3f4f6;
+  border-radius: 20px;
+  padding: 4px 10px;
+  margin-bottom: 12px;
+}
+
+/* Title */
+.how-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;                  /* bold */
+  font-size: clamp(20px, 2.8vw, 24px);
+  color: #111827;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+/* Subtitle */
+.how-sub {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 400;                  /* regular */
+  font-size: clamp(15px, 2.2vw, 50px);
+  color: #4b5563;                    /* gray */
+  line-height: 1.6;
+  margin: 0 auto 32px;
+  max-width: 720px;                  /* keep subtitle readable width */
+}
+/* Badge */
+.how-badge {
+  display: inline-block;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #111827;
+  background: #f3f4f6;
+  border-radius: 20px;
+  padding: 6px 14px;
+  margin-bottom: 12px;
+  transition: all 0.25s ease;   /* smooth animation */
+  cursor: pointer;              /* pointer cursor */
+}
+
+/* Hover effect */
+.how-badge:hover {
+  background: #3ba3ff;          /* blue background */
+  color: #fff;                  /* white text */
+  transform: translateY(-2px);  /* subtle lift */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* Steps wrapper */
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 20px;
+}
+
+/* Individual step */
+.how-step {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Step icon */
+.how-step-icon {
+  background: #fff;
+  border-radius: 50%;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.how-step-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Step title */
+.how-step-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #111827;
+  text-align: center;
+  margin: 0;
+}
+
+/* Step description */
+.how-step-desc {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0;
+  max-width: 220px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .how-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
 
         .cta-left-btn {
           --btn-bg: #f59e0b;
@@ -1647,6 +1932,28 @@ export default function Home() {
   display: flex;
   justify-content: center;
 }
+  /* Title */
+.admin-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 400;                 /* regular (not bold) */
+  font-size: clamp(18px, 2.4vw, 20px);
+  color: #111827;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+/* Subtitle */
+.admin-sub {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 400;                 /* same as title (regular) */
+  font-size: clamp(18px, 2.4vw, 20px);
+  color: #4b5563;                   /* gray text */
+  line-height: 1.5;
+  margin: 0 auto 20px;
+  max-width: 720px;
+  text-align: center;
+}
+
 
 /* Inner content */
 .feature-card-inner {
@@ -1766,6 +2073,163 @@ export default function Home() {
     max-width: 100%;
   }
 }
+  /* ===== Footer Wrapper ===== */
+.footer-wrap {
+  background: #f97316;   /* solid orange background */
+  padding: 48px 20px;
+  color: #fff;
+  border: none;          /* 🚫 remove borders so no card effect */
+  box-shadow: none;      /* 🚫 remove shadows */
+}
+
+.footer {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* ===== Typography Consistency ===== */
+.footer,
+.footer * {
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 15px;     /* uniform font size */
+  font-weight: 400;    /* regular weight */
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Footer Titles (Quick Links, Get in Touch) */
+.f-title {
+  font-size: 16px;
+  font-weight: 600;    /* semi-bold for section titles */
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+/* Brand Tagline */
+.brand-tag {
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Links */
+.f-link {
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+.f-link:hover {
+  opacity: 0.8;
+}
+
+/* Contact Info */
+.icon-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+.icon-link:hover {
+  opacity: 0.8;
+}
+  /* Navbar */
+.site-nav {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 0;              /* remove margin */
+  padding: 0;             /* no padding outside */
+}
+
+.nav-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;     /* controlled inner padding */
+}
+
+/* Logo */
+.nav-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 22px;
+}
+.nav-link {
+  font-family: Poppins, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+  text-decoration: none;
+}
+.nav-link:hover { color: #f97316; }
+
+/* CTA */
+.nav-cta {
+  background: #f97316;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.nav-cta:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.12);
+}
+
+/* Ensure hero touches navbar (no gap) */
+.hero-wrap {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+
+/* Social Icons */
+.socials {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+}
+.soc {
+  background: #fff;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.soc:hover {
+  transform: translateY(-4px);
+  background: #ddd;
+}
+.soc-ico {
+  fill: #f97316; /* orange icons */
+  width: 20px;
+  height: 20px;
+}
+
 /* Features row */
 .features-row {
   display: flex;
@@ -1778,6 +2242,16 @@ export default function Home() {
   scroll-snap-type: x mandatory;
   padding-bottom: 10px;
 }
+  .features-heading {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;               /* bold */
+  font-size: clamp(18px, 2.6vw, 22px); /* matches screenshot */
+  line-height: 1.3;
+  margin: 0 0 20px;               /* space under heading */
+  color: #111827;                 /* dark gray */
+  text-align: center;
+}
+
 
 /* Feature card */
 .feature-card {
@@ -1810,6 +2284,284 @@ export default function Home() {
   transform: translateY(-4px);
   box-shadow: 0 16px 32px rgba(6, 20, 15, 0.18);
 }
+  /* Yellow button in hero topbar */
+.cta-btn-top {
+  background: #f59e0b;              /* yellow-orange */
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cta-btn-top:hover {
+  background: #fbbf24;              /* brighter yellow */
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.cta-btn-top:active {
+  background: #d97706;              /* darker orange */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cta-btn-top:focus-visible {
+  outline: 3px solid rgba(42, 163, 255, 0.6);
+  outline-offset: 4px;
+}
+  .hero-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 0;
+  color: #ffffff; /* rest of the text is white */
+}
+  /* Add New Product image */
+.admin-img {
+  display: block;
+  max-width: 75%;   /* shrink image to 75% of container width */
+  margin: 0 auto;   /* center horizontally */
+  border-radius: 8px;
+}
+
+
+/* 🔥 Orange highlight words */
+.highlight {
+  color: #f59e0b;    /* orange */
+  font-weight: 700;  /* bold */
+}
+/* === Shiprocket promo (matches screenshot) === */
+.promo-sr {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+/* Screen section title (adjusted weight like screenshot) */
+.screen-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;                 /* bold, same as screenshot */
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.3;
+  color: #111827;
+  text-align: center;
+  margin: 0 0 10px;
+}
+.screen-sub {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 400;                   /* regular */
+  font-size: clamp(15px, 2vw, 40px);  /* matches screenshot */
+  line-height: 1.6;
+  color: #374151;                     /* gray */
+  text-align: center;
+  margin: 0 auto 20px;
+  max-width: 720px;                   /* keeps paragraph narrower */
+}
+
+
+
+.promo-sr-card {
+  width: 100%;
+  max-width: 1150px;
+  background: #f7f9fc;
+  border: 2px solid #2aa3ff;          /* blue outline like screenshot */
+  border-radius: 12px;
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 0;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: #f59e0b; /* orange highlight */
+}
+
+.muted-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+/* ✅ CTA button style */
+.hero-cta {
+  background: #fbbf24; /* yellow */
+  color: #111827;      /* dark text */
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  width: auto; /* compact */
+}
+
+.hero-cta:hover {
+  background: #fcd34d; /* lighter yellow on hover */
+  transform: translateY(-2px);
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.firstimage {
+  max-width: 100%;
+  height: auto;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 0;
+}
+
+.hero-left {
+  flex: 1;
+  padding-left: 40px; /* ✅ Added left padding */
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: #f59e0b; /* orange highlight */
+}
+
+.muted-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+/* ✅ CTA button style */
+.hero-cta {
+  background: #fbbf24; /* yellow */
+  color: #111827;      /* dark text */
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  width: auto; /* compact */
+}
+
+.hero-cta:hover {
+  background: #fcd34d; /* lighter yellow on hover */
+  transform: translateY(-2px);
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.firstimage {
+  max-width: 100%;
+  height: auto;
+}
+
+.promo-sr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Left cluster (title + logo) */
+.promo-sr-left {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 18px);
+}
+
+/* “WebShop With” — heavy weight & deep green like shot */
+.promo-sr-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 3.2vw, 34px); /* scales to ~34-36px on desktop */
+  color: #0f4f36;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+}
+
+/* Shiprocket logo size */
+.promo-sr-logo {
+  height: clamp(28px, 4.6vw, 64px);
+  width: auto;
+  object-fit: contain;
+}
+
+/* Box on the right */
+.promo-sr-box {
+  width: clamp(90px, 12vw, 160px);
+  height: auto;
+}
+
+/* Paragraph under the row, centered and roomy like screenshot */
+.promo-sr-copy {
+  margin: clamp(18px, 2.6vw, 28px) auto 0;
+  max-width: 940px;
+  text-align: center;
+  color: #374151;
+  font-size: clamp(16px, 2.1vw, 30px);  /* reads ~22px on desktop */
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* Hover lift for logo and box */
+.hoverlift {
+  transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+  will-change: transform;
+}
+.hoverlift:hover {
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,0.18));
+  cursor: pointer;
+}
+
+/* Mobile tweaks */
+@media (max-width: 720px) {
+  .promo-sr-top { flex-direction: row; }
+  .promo-sr-box { width: clamp(90px, 22vw, 140px); }
+  .promo-sr-copy { max-width: 100%; }
+}
+
+
 
         .plan-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; color: #e7ffef; font-size: 14px; line-height: 1.5; flex: 1 1 auto; }
         .plan-list li { display: flex; gap: 10px; align-items: flex-start; }
@@ -1922,6 +2674,238 @@ export default function Home() {
   flex-direction: column;
   gap: 16px;   /* 🔥 adds spacing between FAQ tiles */
 }
+  /* ===== MOBILE APP SECTION ===== */
+.mobile-app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mobile-inner {
+  width: 100%;
+  max-width: 1100px;
+  background: #fff;
+  border: 1px solid #e5edf7;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 12px 28px rgba(6, 20, 15, 0.06);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+}
+
+.mobile-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px rgba(59, 163, 255, 0.35);
+  pointer-events: none;
+}
+
+/* ===== Typography (make all text consistent) ===== */
+.mobile-title,
+.m-feature-title,
+.m-feature-desc {
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;          /* consistent medium weight */
+  line-height: 1.6;
+  color: #111827;
+  margin: 0;
+  text-align: left;
+}
+
+.mobile-title {
+  font-size: 18px;           /* slightly larger for title */
+  font-weight: 600;          /* bolder than body */
+  margin-bottom: 18px;
+}
+  /* Title + Subtitle (same style) */
+.pricing-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: clamp(20px, 2.6vw, 24px);  /* uniform size */
+  font-weight: 700;                     /* medium-bold */
+  color: #111827;                       /* dark gray/black */
+  margin-bottom: 32px;
+}
+.pricing-title .pricing-strong,
+.pricing-title .pricing-subtle {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* ===== Cards ===== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  justify-content: center;
+}
+
+.plan-card {
+  background: #0f4f36;                  /* dark green background */
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+}
+
+/* Header (title inside card) */
+.plan-head {
+  background: #fff;
+  padding: 14px;
+  text-align: center;
+}
+.plan-name {
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: clamp(16px, 2vw, 18px);   /* same font style */
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+/* Body (features) */
+.plan-body {
+  padding: 20px 24px;
+}
+.plan-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 15px;                     /* consistent size */
+  font-weight: 400;                    /* regular */
+  line-height: 1.6;
+}
+.plan-list li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.plan-list i {
+  color: #22c55e;                      /* green tick */
+  font-style: normal;
+}
+
+/* CTA Button */
+.plan-cta {
+  display: block;
+  text-align: center;
+  background: #fff;
+  color: #111827;
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+  /* Screen section image */
+.screen-img {
+  display: block;
+  max-width: 80%;   /* shrink width to 80% of container */
+  margin: 0 auto;   /* center it horizontally */
+  border-radius: 8px;
+}
+
+.plan-cta:hover {
+  background: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Features ===== */
+.mobile-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.m-feature {
+  background: #fff;
+  border: 1px solid #e6eaf0;
+  border-radius: 10px;
+  padding: 16px;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.m-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(6, 20, 15, 0.14);
+  border-color: #cfe3ff;
+  background: #f9fbff;
+}
+
+/* Feature title inside card */
+.m-feature-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Feature description */
+.m-feature-desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* ===== Store buttons ===== */
+.store-link {
+  display: inline-flex;
+  margin-right: 12px;
+}
+.store-btn {
+  width: 203px;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.store-link:hover .store-btn {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 980px) {
+  .mobile-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .mobile-title,
+  .m-feature-title,
+  .m-feature-desc {
+    text-align: center;
+  }
+  .mobile-features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .mobile-features { grid-template-columns: 1fr; }
+  .store-btn { width: 190px; }
+}
+
 
 .faq-item {
   background: #f6f7f9;
@@ -1951,6 +2935,73 @@ export default function Home() {
   font-size: 13px;
   line-height: 1.55;
 }
+  /* ===== NAVBAR ===== */
+.site-nav {
+  position: sticky;          /* stays at the top when scrolling */
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  backdrop-filter: saturate(1.1) blur(6px);
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #e6eef0;
+  border-radius: 12px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+.nav-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-brand { display: inline-flex; align-items: center; }
+.nav-logo { height: 40px; width: auto; display: block; }
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 24px);
+}
+.nav-link {
+  text-decoration: none;
+  font-weight: 600;
+  color: #0f1720;
+  padding: 8px 6px;
+  border-radius: 8px;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.nav-link:hover { background: #f3f4f6; transform: translateY(-1px); }
+.nav-link:focus-visible { outline: 3px solid rgba(42,163,255,0.5); outline-offset: 2px; }
+
+/* Mobile: stack or hide links if needed */
+@media (max-width: 720px) {
+  .nav-links { display: none; }  /* keep it simple; can add a burger later */
+}
+
+/* ===== Yellow CTA button (top-right) ===== */
+.btn-cta {
+  background: #fbbf24;
+  color: #111827;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.btn-cta:hover {
+  background: #fcd34d;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.18);
+}
+.btn-cta:active { background: #f59e0b; transform: translateY(0); }
+.btn-cta:focus-visible { outline: 3px solid rgba(42,163,255,0.55); outline-offset: 3px; }
+
 
         .admin-card {
           width: 100%;
@@ -1985,6 +3036,7 @@ export default function Home() {
           font-size: 15px;
           line-height: 1.55;
           max-width: 820px;
+          text-align:center;
         }
         .admin-ico {
           width: 28px;
@@ -2042,6 +3094,173 @@ export default function Home() {
         /* Section variants */
         .add-product-card { background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%); }
         .manage-products-card { background: linear-gradient(180deg, #ffffff 0%, #fafcfd 100%); }
+        
+        .hero-title {
+- font-size: 42px;
++ font-size: 24px;
+}
+
+.features-heading {
+- font-size: clamp(20px, 3.2vw, 36px);
++ font-size: 24px;
+}
+/* ===== FAQ Section ===== */
+.faq {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  border: 2px solid #3ba3ff;       /* subtle blue outline */
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Title */
+.faq-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-size: clamp(20px, 2.6vw, 22px);
+  font-weight: 700;                /* bold like screenshot */
+  color: #111827;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+/* FAQ List */
+.faq-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each FAQ item */
+.faq-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;            /* light gray stripe like screenshot */
+  font-family: Poppins, system-ui, sans-serif;
+}
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+/* Question */
+.faq-q {
+  font-size: 16px;
+  font-weight: 600;                /* bold for questions */
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+/* Answer */
+.faq-a {
+  font-size: 14px;
+  font-weight: 400;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* Hover/focus effect */
+.faq-item:hover {
+  background: #f3f4f6;
+  cursor: pointer;
+}
+.faq-item:focus {
+  outline: 2px solid #3ba3ff;
+  outline-offset: 2px;
+}
+
+
+.tools-title {
+- font-size: clamp(20px, 3vw, 36px);
++ font-size: 24px;
+}
+
+.screen-title {
+- font-size: clamp(18px, 2.6vw, 24px);
++ font-size: 24px;
+}
+/* Admin header wrapper */
+/* Admin header wrapper */
+.admin-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* centers children horizontally */
+  justify-content: center;
+  width: 100%;
+  text-align: center !important;  /* force center alignment */
+  margin-bottom: 20px;
+}
+
+/* Title */
+.admin-title {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 700;  /* bold */
+  font-size: clamp(18px, 2.4vw, 20px);
+  color: #111827;
+  margin: 0 0 8px;
+  text-align: center !important;   /* force center */
+}
+.admin-head,
+.admin-sub {
+  text-align: center;   /* centers both title and subtitle */
+}
+
+.admin-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.admin-sub {
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 8px;
+  color: #555;
+}
+
+/* Subtitle */
+.admin-sub {
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 400;  /* regular */
+  font-size: clamp(16px, 2vw, 18px);
+  color: #4b5563;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 720px;
+  text-align: center !important;   /* force center */
+}
+
+
+.mobile-title {
+- font-size: clamp(18px, 2.1vw, 22px);
++ font-size: 20px;   /* keep slightly smaller for readability */
+}
+
+.pricing-title {
+- font-size: clamp(22px, 3vw, 32px);
++ font-size: 24px;
+}
+
+.plan-name {
+- font-size: inherit;
++ font-size: 20px;
+}
+
+.faq-title {
+- font-size: clamp(20px, 2.6vw, 28px);
++ font-size: 22px;
+}
+.nav-logo {
+  height: 40px;
+  width: auto;
+  filter: brightness(0) saturate(100%) invert(19%) sepia(71%) saturate(464%) hue-rotate(103deg) brightness(95%) contrast(92%);
+}
+
+
+
+.admin-title {
+- font-size: clamp(18px, 2.6vw, 24px);
++ font-size: 22px;
+}
+
       `}</style>
     </>
   );
